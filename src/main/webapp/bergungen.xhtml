@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="titel">Geplante Bergungen</ui:define>
+    <ui:define name="inhalt">
+        <h:outputText value="Zurzeit sind keine Bergungen eingetragen."
+                      rendered="#{empty bergungenController.netze}" />
+        <h:form rendered="#{not empty bergungenController.netze}">
+            <h:dataTable value="#{bergungenController.netze}" var="netz" styleClass="tabelle">
+                <h:column>
+                    <f:facet name="header">Netz</f:facet>
+                    <h:outputText value="#{netz.id}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Bergende Person</f:facet>
+                    <h:outputText value="#{netz.bergendePerson.name}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Aktion</f:facet>
+                    <h:commandButton value="Als geborgen melden"
+                                     action="#{bergungenController.alsGeborgenMelden(netz.id)}" />
+                    <br />
+                    <h:commandButton value="Eintragung zurückziehen"
+                                     action="#{bergungenController.eintragungZurueckziehen(netz.id)}" />
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

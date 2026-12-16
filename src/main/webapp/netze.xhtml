@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="titel">Noch zu bergende Netze</ui:define>
+    <ui:define name="inhalt">
+        <h:outputText value="Zurzeit sind keine Netze zu bergen."
+                      rendered="#{empty netzeController.netze}" />
+        <h:form rendered="#{not empty netzeController.netze}">
+            <h:dataTable value="#{netzeController.netze}" var="netz" styleClass="tabelle">
+                <h:column>
+                    <h:selectBooleanCheckbox value="#{netzeController.auswahl[netz.id]}"
+                                             rendered="#{netz.status eq 'GEMELDET'}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Kennung</f:facet>
+                    <h:outputText value="#{netz.id}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Koordinaten</f:facet>
+                    <h:outputText value="#{netz.breitengrad} / #{netz.laengengrad}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Fläche (m²)</f:facet>
+                    <h:outputText value="#{netz.flaeche}" />
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Status</f:facet>
+                    <h:outputText value="#{netz.status.bezeichnung}" />
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGrid columns="2" cellpadding="4">
+                <h:outputLabel for="name" value="Name" />
+                <h:inputText id="name" value="#{netzeController.name}" />
+
+                <h:outputLabel for="telefon" value="Telefonnummer" />
+                <h:inputText id="telefon" value="#{netzeController.telefon}" />
+            </h:panelGrid>
+            <h:commandButton value="Für Bergung eintragen"
+                             action="#{netzeController.eintragen}" />
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

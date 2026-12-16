@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>Ghost Net Fishing</title>
+    <h:outputStylesheet name="css/style.css" />
+</h:head>
+<h:body>
+    <div class="navigation">
+        <h:graphicImage name="images/logo.svg" alt="Logo Shea Sepherd" />
+        <h:link value="Start" outcome="index"
+                styleClass="#{view.viewId eq '/index.xhtml' ? 'aktiv' : ''}" />
+        <h:link value="Melden" outcome="melden"
+                styleClass="#{view.viewId eq '/melden.xhtml' ? 'aktiv' : ''}" />
+        <h:link value="Netze" outcome="netze"
+                styleClass="#{view.viewId eq '/netze.xhtml' ? 'aktiv' : ''}" />
+        <h:link value="Bergungen" outcome="bergungen"
+                styleClass="#{view.viewId eq '/bergungen.xhtml' ? 'aktiv' : ''}" />
+    </div>
+    <div class="inhalt">
+        <h1><ui:insert name="titel">Ghost Net Fishing</ui:insert></h1>
+        <h:messages globalOnly="true" errorClass="fehler" infoClass="erfolg" />
+        <ui:insert name="inhalt" />
+    </div>
+    <div class="fusszeile">
+        <span>&#169; 2026 Shea Sepherd</span>
+        <h:link value="Impressum" outcome="impressum" />
+    </div>
+</h:body>
+</html>

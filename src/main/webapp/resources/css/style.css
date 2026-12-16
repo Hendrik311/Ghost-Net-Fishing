@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.navigation {
+    background: #0F5E66;
+    padding: 8px 20px;
+}
+
+.navigation img {
+    height: 48px;
+    vertical-align: middle;
+    margin-right: 32px;
+}
+
+.navigation a {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 12px;
+    padding: 6px 14px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.navigation a.aktiv {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #0F5E66;
+    font-weight: bold;
+}
+
+.inhalt {
+    padding: 0 20px 20px 20px;
+}
+
+.fehler {
+    color: #b00020;
+}
+
+.erfolg {
+    color: #1b6e3a;
+}
+.tabelle {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.tabelle th {
+    background: #62a0f9;
+    border: 1px solid #1f2933;
+    padding: 10px 16px;
+}
+
+.tabelle td {
+    border: 1px solid #1f2933;
+    padding: 8px 16px;
+    text-align: center;
+}
+.tabelle input[type="submit"] {
+    margin: 4px 0;
+    padding: 4px 10px;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.inhalt {
+    flex: 1;
+}
+
+.fusszeile {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+.fusszeile a {
+    color: #555f66;
+    text-decoration: none;
+}

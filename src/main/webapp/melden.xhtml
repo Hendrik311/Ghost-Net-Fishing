@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="titel">Geisternetz melden</ui:define>
+    <ui:define name="inhalt">
+        <h:form>
+            <h:panelGrid columns="3" cellpadding="4">
+                <h:outputLabel for="breitengrad" value="Breitengrad" />
+                <h:inputText id="breitengrad" value="#{meldenController.breitengrad}"
+                             required="true"
+                             requiredMessage="Bitte den Breitengrad angeben."
+                             converterMessage="Bitte eine Zahl mit Dezimalpunkt angeben, z. B. 54.32." />
+                <h:message for="breitengrad" styleClass="fehler" />
+
+                <h:outputLabel for="laengengrad" value="Längengrad" />
+                <h:inputText id="laengengrad" value="#{meldenController.laengengrad}"
+                             required="true"
+                             requiredMessage="Bitte den Längengrad angeben."
+                             converterMessage="Bitte eine Zahl mit Dezimalpunkt angeben, z. B. 10.12." />
+                <h:message for="laengengrad" styleClass="fehler" />
+
+                <h:outputLabel for="flaeche" value="Geschätzte Fläche (m²)" />
+                <h:inputText id="flaeche" value="#{meldenController.flaeche}"
+                             required="true"
+                             requiredMessage="Bitte die Fläche angeben."
+                             converterMessage="Bitte eine Zahl mit Dezimalpunkt angeben, z. B. 200." />
+                <h:message for="flaeche" styleClass="fehler" />
+
+                <h:outputLabel for="name" value="Name (optional)" />
+                <h:inputText id="name" value="#{meldenController.name}" />
+                <h:outputText value="" />
+
+                <h:outputLabel for="telefon" value="Telefonnummer (optional)" />
+                <h:inputText id="telefon" value="#{meldenController.telefon}" />
+                <h:outputText value="" />
+            </h:panelGrid>
+            <h:commandButton value="Melden" action="#{meldenController.melden}" />
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>
